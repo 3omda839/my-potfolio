@@ -1,0 +1,540 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mohamed Emad Layout Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: a drawing-set dossier. Title block beside the name, one project per sheet, hairline rules, figures captioned like a report. */
+:root {
+  --bg: #f0f3f2;
+  --surface: #f9fbfa;
+  --fg: #11181a;
+  --muted: #526059;
+  --line: #cfd8d4;
+  --accent: #0e6c57;
+  --plate-ink: #050607;
+  --plate-paper: #ffffff;
+  --font-text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1211;
+    --surface: #131a18;
+    --fg: #e5ece9;
+    --muted: #94a59e;
+    --line: #26312d;
+    --accent: #5fc7a6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1211;
+  --surface: #131a18;
+  --fg: #e5ece9;
+  --muted: #94a59e;
+  --line: #26312d;
+  --accent: #5fc7a6;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.mono { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.02em; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0 0 1rem; max-width: 66ch; }
+
+/* top bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; }
+.brand { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--fg); text-decoration: none; letter-spacing: 0.01em; white-space: nowrap; }
+.top nav { display: flex; gap: clamp(12px, 3vw, 28px); }
+.top nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; padding: 6px 0; }
+.top nav a:hover { color: var(--fg); }
+
+/* intro */
+.intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); padding-block: clamp(40px, 8vw, 88px) clamp(32px, 5vw, 56px); align-items: start; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 0.98; letter-spacing: -0.015em; }
+.role { font-size: clamp(1.1rem, 2.2vw, 1.4rem); font-weight: 500; margin: 14px 0 24px; }
+.lede { font-size: 1.06rem; color: var(--fg); }
+.links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 0.95rem; }
+.titleblock { margin: 0; border: 1px solid var(--fg); background: var(--surface); font-size: 0.9rem; }
+.titleblock div { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+.titleblock div:last-child { border-bottom: 0; }
+.titleblock dt { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); padding-top: 3px; }
+.titleblock dd { margin: 0; }
+
+/* sections */
+section.sheet { border-top: 1px solid var(--fg); padding-block: clamp(36px, 6vw, 64px); }
+.sheet-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 28px; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.1; letter-spacing: -0.005em; }
+.meta { color: var(--muted); }
+h3 { font-family: var(--font-mono); font-weight: 500; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 0 10px; }
+.cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.cols > * { min-width: 0; }
+.stack > * + * { margin-top: 28px; }
+.figrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 32px); margin-top: 32px; align-items: start; }
+.figrow > * { min-width: 0; }
+.block { margin-top: 36px; }
+ul.plain { margin: 0 0 1rem; padding-left: 1.1rem; max-width: 66ch; }
+ul.plain li { margin-bottom: 8px; padding-left: 2px; }
+ul.plain li::marker { color: var(--muted); }
+
+/* figures */
+.fig { margin: 0; min-width: 0; }
+.plate { border: 1px solid var(--line); display: flex; justify-content: center; align-items: center; padding: 8px; }
+.plate.paper { background: var(--plate-paper); }
+.plate.ink { background: var(--plate-ink); border-color: #2a2f33; }
+.plate img { display: block; max-width: 100%; height: auto; cursor: zoom-in; }
+.fig figcaption { margin-top: 8px; font-size: 0.84rem; color: var(--muted); line-height: 1.45; max-width: 70ch; }
+.fig figcaption .mono { color: var(--fg); margin-right: 6px; }
+.fig.wide { margin-top: 32px; }
+.cells { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 28px; align-items: end; }
+.fig.cell .plate { height: 300px; padding: 6px; }
+.fig.cell .plate img { max-height: 100%; width: auto; max-width: 100%; }
+
+/* tables */
+.tablewrap { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); padding-bottom: 8px; }
+th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-family: var(--font-mono); font-weight: 500; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); border-bottom: 1px solid var(--fg); white-space: nowrap; }
+tbody th { font-weight: 500; }
+td.num, th.num { text-align: right; padding-right: 18px; font-family: var(--font-mono); font-size: 0.86rem; white-space: nowrap; }
+td.ok { color: var(--accent); font-weight: 500; }
+table.index { min-width: 760px; }
+table.index td, table.index th { padding-block: 13px; }
+table.index a { font-weight: 500; }
+.note { color: var(--muted); font-size: 0.86rem; margin-top: 10px; max-width: 70ch; }
+
+/* verification thumbnails */
+.thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 12px; }
+.thumb { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: zoom-in; }
+.thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.thumb-img { display: block; height: 78px; border: 1px solid var(--line); background: var(--plate-paper); overflow: hidden; }
+.thumb-img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.thumb:hover .thumb-img { border-color: var(--fg); }
+.thumb-label { display: block; margin-top: 5px; color: var(--muted); font-size: 0.72rem; }
+
+/* experience */
+.rows > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 8px 32px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.rows > div:first-child { padding-top: 0; }
+.rows .when { color: var(--muted); font-family: var(--font-mono); font-size: 0.78rem; padding-top: 4px; }
+.rows h3.job { font-family: var(--font-text); font-size: 1.05rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--fg); margin: 0 0 2px; }
+.rows .org { color: var(--muted); margin: 0 0 10px; }
+.rows ul { margin: 0; padding-left: 1.1rem; max-width: 70ch; }
+.rows li { margin-bottom: 6px; }
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.skills p { margin-bottom: 0; font-size: 0.95rem; }
+
+/* contact */
+.contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+.mail { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 4.4vw, 2.5rem); line-height: 1.15; overflow-wrap: anywhere; margin-bottom: 14px; user-select: all; }
+button.copy { font: inherit; font-size: 0.85rem; color: var(--fg); background: transparent; border: 1px solid var(--fg); padding: 6px 12px; cursor: pointer; }
+button.copy:hover { background: var(--fg); color: var(--bg); }
+footer { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 0.85rem; }
+
+/* lightbox */
+dialog { border: 1px solid var(--fg); background: var(--surface); color: var(--fg); padding: 0; max-width: min(96vw, 1400px); max-height: 94vh; }
+dialog::backdrop { background: rgba(5, 8, 7, 0.78); }
+dialog .lb-body { display: flex; flex-direction: column; max-height: 94vh; }
+dialog .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line); }
+dialog .lb-scroll { overflow: auto; background: var(--plate-paper); }
+dialog img { display: block; max-width: none; width: auto; margin: 0 auto; }
+dialog button { font: inherit; font-size: 0.85rem; background: transparent; color: var(--fg); border: 1px solid var(--fg); padding: 5px 12px; cursor: pointer; }
+
+@media (max-width: 860px) {
+  .intro, .cols, .contact { grid-template-columns: minmax(0, 1fr); }
+  .figrow { grid-template-columns: minmax(0, 1fr); }
+  .skills { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .cells { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .top nav a:nth-child(3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Mohamed Emad</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap intro" id="top">
+  <div>
+    <h1>Mohamed Emad</h1>
+    <p class="role">Analog &amp; Mixed-Signal IC Layout Engineer</p>
+    <p class="lede">I do full-custom layout of analog and mixed-signal blocks in CMOS, from floorplan to DRC, LVS and parasitic extraction, and I check every block with post-layout simulation. This page collects the layouts I can show: a 10.5 GHz variable gain amplifier, a folded-cascode OTA with common-mode feedback, an active-load amplifier, and a set of standard cells.</p>
+    <ul class="links">
+      <li><a href="#contact">m.3mad2001@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/mohamed-emad0/">LinkedIn</a></li>
+    </ul>
+  </div>
+  <dl class="titleblock">
+    <div><dt>Name</dt><dd>Mohamed Emad Helmy Abdul Latif</dd></div>
+    <div><dt>Location</dt><dd>Cairo, Egypt</dd></div>
+    <div><dt>Now</dt><dd>Trainee, National Telecommunication Institute (NTI), since Oct 2026</dd></div>
+    <div><dt>Degree</dt><dd>B.Sc. Electronics and Communication Engineering, Zagazig University, 2024</dd></div>
+    <div><dt>Tools</dt><dd>Cadence Virtuoso, Siemens Calibre</dd></div>
+    <div><dt>PDKs</dt><dd>TSMC 180, 65, 55, 40 nm; UMC 65 nm</dd></div>
+    <div><dt>Languages</dt><dd>Arabic, English</dd></div>
+    <div><dt>Military</dt><dd>Service completed</dd></div>
+  </dl>
+</div>
+
+<section class="sheet" id="work">
+  <div class="wrap">
+    <div class="sheet-head"><h2>Layouts</h2><span class="meta mono">Post-layout figures come from Calibre PEX (R + C + CC) netlists</span></div>
+    <div class="tablewrap">
+      <table class="index">
+        <thead><tr><th>Block</th><th>Context</th><th>Process</th><th>Verification</th><th>Post-layout result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#vga">Three-stage current-steering VGA</a></th><td>Graduation project, Zagazig University</td><td>65 nm CMOS</td><td>DRC 0, LVS clean, PEX</td><td>12.72 dB gain, 10.5 GHz bandwidth (spec 12 dB, 8 GHz)</td></tr>
+          <tr><th scope="row"><a href="#ota">Folded-cascode OTA with CMFB</a></th><td>Analog IC layout final project, AUC / CND</td><td>UMC PDK</td><td>DRC 1 density flag, LVS clean, PEX</td><td>57.53 dB open-loop gain (57.22 dB pre-layout)</td></tr>
+          <tr><th scope="row"><a href="#cs">Active-load common-source amplifier</a></th><td>Lab 03, NTI</td><td>TSMC 65 nm, 2.5 V devices</td><td>DRC 0, LVS clean, PEX</td><td>129.13 V/V gain (spec 100 V/V)</td></tr>
+          <tr><th scope="row"><a href="#std">NAND2, SR latch, D flip-flop</a></th><td>Layout labs, NTI</td><td>65 nm CMOS, 1.2 V</td><td>DRC 0, LVS clean, PEX</td><td>Delays 26 to 118% above pre-layout</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- VGA -->
+<section class="sheet" id="vga">
+  <div class="wrap">
+    <div class="sheet-head"><h2>Three-stage current-steering VGA</h2><span class="meta mono">Graduation project · Zagazig University · 65 nm CMOS · Virtuoso, Calibre</span></div>
+    <div class="cols">
+      <div>
+        <p>A variable gain amplifier for the 10 Gbps optical receiver front-end of my graduation project, supervised by Dr. Ahmed Wahba and Dr. Ahmed Reda. The block uses current-steering gain control with a level-shifting stage. I laid out and verified one stage first, then repeated it into the three-stage chain.</p>
+        <p>The Gilbert cell can flip the sign of the gain, which this application does not need, and current steering keeps more bandwidth because one transistor loads the output resistor instead of two. In pre-layout sweeps it kept 19.8 to 24.5 GHz across the control range, while the Gilbert cell fell to 36 MHz at mid gain.</p>
+        <h3>Layout approach</h3>
+        <ul class="plain">
+          <li>Input pair M1/M2 (2 fingers, multiplier 4) in common centroid. Control devices M3 to M6 interdigitated inside a common-centroid pattern.</li>
+          <li>Level shifters M7/M8, tail source M9 and mirrors M10 to M12 (2 fingers, multiplier 8) all in common centroid.</li>
+          <li>Floorplan mirrored about a vertical axis so both signal halves see the same gradients, with dummy columns at the array edges.</li>
+          <li>Poly load resistors above the transistor arrays, guard rings tied to GND around the NMOS arrays.</li>
+        </ul>
+      </div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/vga-floorplan.png" width="1488" height="497" alt="Floorplan of one VGA stage: transistor groups M1 to M12 and edge dummies, mirrored about a vertical axis" class="zoom " data-full="img/vga-floorplan.png" data-cap="Floorplan of one VGA stage: transistor groups M1 to M12 and edge dummies, mirrored about a vertical axis"></div><figcaption><span class="mono">Fig. 1</span> Floorplan of one stage. Top block: input pair, control pairs, level shifters. Bottom block: tail source and current mirrors. Grey cells are dummies.</figcaption></figure></div>
+    </div>
+    <div class="figrow"><figure class="fig "><div class="plate paper"><img src="img/vga-layout-1.png" width="648" height="576" alt="Layout of one VGA stage in Cadence Virtuoso, 23.77 by 21.2 micrometres" class="zoom " data-full="img/vga-layout-1.png" data-cap="Layout of one VGA stage in Cadence Virtuoso, 23.77 by 21.2 micrometres"></div><figcaption><span class="mono">Fig. 2</span> One stage, 23.77 &times; 21.2 &micro;m, with the load resistors on top and guard-ringed NMOS arrays below.</figcaption></figure><figure class="fig "><div class="plate paper"><img src="img/vga-layout-3.png" width="1586" height="485" alt="Layout of the three-stage VGA, three identical stages side by side" class="zoom " data-full="img/vga-layout-3.png" data-cap="Layout of the three-stage VGA, three identical stages side by side"></div><figcaption><span class="mono">Fig. 3</span> Three identical stages placed side by side and connected.</figcaption></figure></div>
+
+    <div class="cols block">
+      <div class="stack">
+        <div class="tablewrap">
+          <table>
+            <caption>Pre-layout against post-layout</caption>
+            <thead><tr><th></th><th class="num">Pre</th><th class="num">Post</th><th class="num">Spec</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">One stage, DC gain (dB)</th><td class="num">4.1</td><td class="num">4.2</td><td class="num">n/a</td></tr>
+              <tr><th scope="row">One stage, bandwidth (GHz)</th><td class="num">35.2</td><td class="num">19.7</td><td class="num">n/a</td></tr>
+              <tr><th scope="row">Three stage, DC gain (dB)</th><td class="num">12.28</td><td class="num">12.72</td><td class="num">12</td></tr>
+              <tr><th scope="row">Three stage, bandwidth (GHz)</th><td class="num">19.5</td><td class="num">10.5</td><td class="num">8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Extracted parasitics cut the bandwidth by about 46% from the schematic. The layout still clears the 8 GHz requirement by 2.5 GHz.</p>
+        <div class="tablewrap">
+          <table>
+            <caption>Calibre LVS, three-stage cell</caption>
+            <thead><tr><th></th><th class="num">Layout</th><th class="num">Source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nets</th><td class="num">30</td><td class="num">30</td></tr>
+              <tr><th scope="row">Instances</th><td class="num">48</td><td class="num">48</td></tr>
+              <tr><th scope="row">Ports</th><td class="num">11</td><td class="num">11</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/vga-post-3.png" width="1884" height="676" alt="Pre-layout and post-layout AC response of the three-stage VGA: 12.28 dB and 19.5 GHz before layout, 12.72 dB and 10.5 GHz after" class="zoom " data-full="img/vga-post-3.png" data-cap="Pre-layout and post-layout AC response of the three-stage VGA: 12.28 dB and 19.5 GHz before layout, 12.72 dB and 10.5 GHz after"></div><figcaption><span class="mono">Fig. 4</span> Three-stage AC response, pre-layout against post-layout extraction.</figcaption></figure></div>
+    </div>
+    <div class="block"><h3>Verification records</h3><ul class="thumbs"><li><button type="button" class="thumb" data-full="img/vga-drc-1.png" data-cap="One stage · DRC"><span class="thumb-img"><img src="img/vga-drc-1.png" width="817" height="532" alt=""></span><span class="thumb-label mono">One stage · DRC</span></button></li><li><button type="button" class="thumb" data-full="img/vga-lvs-1.png" data-cap="One stage · LVS"><span class="thumb-img"><img src="img/vga-lvs-1.png" width="466" height="532" alt=""></span><span class="thumb-label mono">One stage · LVS</span></button></li><li><button type="button" class="thumb" data-full="img/vga-drc-3.png" data-cap="Three stage · DRC"><span class="thumb-img"><img src="img/vga-drc-3.png" width="481" height="627" alt=""></span><span class="thumb-label mono">Three stage · DRC</span></button></li><li><button type="button" class="thumb" data-full="img/vga-lvs-3.png" data-cap="Three stage · LVS"><span class="thumb-img"><img src="img/vga-lvs-3.png" width="1067" height="748" alt=""></span><span class="thumb-label mono">Three stage · LVS</span></button></li><li><button type="button" class="thumb" data-full="img/vga-post-1.png" data-cap="One stage · AC"><span class="thumb-img"><img src="img/vga-post-1.png" width="1910" height="676" alt=""></span><span class="thumb-label mono">One stage · AC</span></button></li></ul></div>
+  </div>
+</section>
+
+<!-- OTA -->
+<section class="sheet" id="ota">
+  <div class="wrap">
+    <div class="sheet-head"><h2>Folded-cascode OTA with CMFB</h2><span class="meta mono">Analog IC layout final project · AUC, Center of Nanoelectronics and Devices · UMC PDK</span></div>
+    <div class="cols">
+      <div>
+        <p>A fully differential folded-cascode OTA and its common-mode feedback circuit, laid out as two separate blocks, each checked against its own schematic. Both blocks follow the same rules: matched devices interdigitated, the floorplan mirrored about the centre line, and dummy columns at every array end.</p>
+        <h3>Layout approach</h3>
+        <ul class="plain">
+          <li>PMOS input pair PM0/PM1 (W 1.4 &micro;m, L 200 nm, multiplier 8) alternated across the centre of a four-row PMOS array.</li>
+          <li>Current sources PM4/PM6 and cascodes PM3/PM5 split into alternating columns on both sides. Tail PM2 (multiplier 16) fills the middle of the top two rows.</li>
+          <li>NMOS array in two rows: sources NM0/NM2 and cascodes NM1/NM3, symmetric about the axis and bounded by dummies.</li>
+          <li>CMFB: poly resistor string R0 to R3 above PMOS and NMOS arrays interdigitated the same way.</li>
+        </ul>
+      </div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/ota-floorplan.png" width="1165" height="487" alt="Floorplan of the folded-cascode OTA core, four PMOS rows above two NMOS rows with edge dummies" class="zoom " data-full="img/ota-floorplan.png" data-cap="Floorplan of the folded-cascode OTA core, four PMOS rows above two NMOS rows with edge dummies"></div><figcaption><span class="mono">Fig. 5</span> OTA core floorplan. PMOS array (pink frame) above the NMOS array (blue frame), mirrored about the centre line.</figcaption></figure></div>
+    </div>
+    <figure class="fig wide"><div class="plate paper"><img src="img/ota-layout.png" width="1498" height="360" alt="Layout of the folded-cascode OTA core in Cadence Virtuoso" class="zoom " data-full="img/ota-layout.png" data-cap="Layout of the folded-cascode OTA core in Cadence Virtuoso"></div><figcaption><span class="mono">Fig. 6</span> OTA core layout. Each array sits inside its own guard ring (VDD on the PMOS array, GND on the NMOS array).</figcaption></figure>
+    <div class="figrow"><figure class="fig "><div class="plate paper"><img src="img/cmfb-floorplan.png" width="828" height="626" alt="Floorplan of the common-mode feedback block with resistor string R0 to R3 above PMOS and NMOS arrays" class="zoom " data-full="img/cmfb-floorplan.png" data-cap="Floorplan of the common-mode feedback block with resistor string R0 to R3 above PMOS and NMOS arrays"></div><figcaption><span class="mono">Fig. 7</span> CMFB floorplan. Resistor string R0 to R3 on top, PMOS array in the middle, NMOS array below.</figcaption></figure><figure class="fig "><div class="plate paper"><img src="img/cmfb-layout.png" width="702" height="415" alt="Layout of the common-mode feedback block" class="zoom " data-full="img/cmfb-layout.png" data-cap="Layout of the common-mode feedback block"></div><figcaption><span class="mono">Fig. 8</span> CMFB layout. The large block at the top is the poly resistor string.</figcaption></figure></div>
+
+    <div class="cols block">
+      <div class="stack">
+        <div class="tablewrap">
+          <table>
+            <caption>Open-loop gain at 1 Hz</caption>
+            <thead><tr><th></th><th class="num">dB</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Pre-layout</th><td class="num">57.22</td></tr>
+              <tr><th scope="row">Post-layout</th><td class="num">57.53</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <caption>Verification</caption>
+            <thead><tr><th>Check</th><th>OTA core</th><th>CMFB</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">DRC</th><td>1 flag, L2.D1</td><td>1 flag, L2.D1</td></tr>
+              <tr><th scope="row">LVS</th><td class="ok">Clean</td><td class="ok">Clean</td></tr>
+              <tr><th scope="row">PEX</th><td>0 warnings, 0 errors</td><td>0 warnings, 0 errors</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">L2.D1 is the rule file's full-chip minimum-density check (10%). It is the only item flagged on each block.</p>
+      </div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/ota-post.png" width="1668" height="644" alt="Pre-layout and post-layout open-loop gain of the OTA, 57.22 dB before layout and 57.53 dB after" class="zoom " data-full="img/ota-post.png" data-cap="Pre-layout and post-layout open-loop gain of the OTA, 57.22 dB before layout and 57.53 dB after"></div><figcaption><span class="mono">Fig. 9</span> Open-loop gain, pre-layout against post-layout extraction.</figcaption></figure></div>
+    </div>
+    <div class="block"><h3>Verification records</h3><ul class="thumbs"><li><button type="button" class="thumb" data-full="img/ota-drc.png" data-cap="OTA · DRC"><span class="thumb-img"><img src="img/ota-drc.png" width="537" height="566" alt=""></span><span class="thumb-label mono">OTA · DRC</span></button></li><li><button type="button" class="thumb" data-full="img/ota-lvs.png" data-cap="OTA · LVS"><span class="thumb-img"><img src="img/ota-lvs.png" width="390" height="505" alt=""></span><span class="thumb-label mono">OTA · LVS</span></button></li><li><button type="button" class="thumb" data-full="img/ota-pex.png" data-cap="OTA · PEX"><span class="thumb-img"><img src="img/ota-pex.png" width="923" height="522" alt=""></span><span class="thumb-label mono">OTA · PEX</span></button></li><li><button type="button" class="thumb" data-full="img/cmfb-drc.png" data-cap="CMFB · DRC"><span class="thumb-img"><img src="img/cmfb-drc.png" width="730" height="585" alt=""></span><span class="thumb-label mono">CMFB · DRC</span></button></li><li><button type="button" class="thumb" data-full="img/cmfb-lvs.png" data-cap="CMFB · LVS"><span class="thumb-img"><img src="img/cmfb-lvs.png" width="623" height="506" alt=""></span><span class="thumb-label mono">CMFB · LVS</span></button></li><li><button type="button" class="thumb" data-full="img/cmfb-pex.png" data-cap="CMFB · PEX"><span class="thumb-img"><img src="img/cmfb-pex.png" width="872" height="752" alt=""></span><span class="thumb-label mono">CMFB · PEX</span></button></li></ul></div>
+  </div>
+</section>
+
+<!-- CS -->
+<section class="sheet" id="cs">
+  <div class="wrap">
+    <div class="sheet-head"><h2>Active-load common-source amplifier</h2><span class="meta mono">Lab 03 · National Telecommunication Institute · TSMC 65 nm, 2.5 V devices</span></div>
+    <div class="cols">
+      <div>
+        <p>A common-source stage with a PMOS current-mirror load and a replica bias branch, sized with the gm/ID method for a gain of at least 100 V/V on a 10 &micro;A budget. The lab report covers hand analysis, corners and linearity; this sheet covers the layout.</p>
+        <p>The layout was made on an alternative TSMC 65 nm model setup, because the lab's PDK cell mapping would not generate layout. I re-sized the devices from gm/ID characterisation so the bias currents and gain target stayed the same.</p>
+        <h3>Layout approach</h3>
+        <ul class="plain">
+          <li>PMOS mirror M1, M2, M3 cross-coupled in two rows of eight columns, so linear gradients cancel in both X and Y. Four dummy columns at the outer edges take STI stress and poly-etch loading.</li>
+          <li>NMOS input M0 and bias device M4 interleaved in one row with dummies tied to GND.</li>
+          <li>Double-row guard rings: N-well tied to VDD around the PMOS, P-substrate tied to GND around the NMOS.</li>
+        </ul>
+      </div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/cs-floorplan.png" width="1159" height="256" alt="Common-centroid floorplan of the active-load common-source amplifier" class="zoom " data-full="img/cs-floorplan.png" data-cap="Common-centroid floorplan of the active-load common-source amplifier"></div><figcaption><span class="mono">Fig. 10</span> Floorplan. PMOS mirror M1, M2, M3 cross-coupled in two rows, NMOS M0 and M4 interleaved, dummies at the edges.</figcaption></figure></div>
+    </div>
+    <figure class="fig wide"><div class="plate ink"><img src="img/cs-layout.png" width="1024" height="415" alt="Layout of the active-load common-source amplifier in Cadence Virtuoso" class="zoom " data-full="img/cs-layout.png" data-cap="Layout of the active-load common-source amplifier in Cadence Virtuoso"></div><figcaption><span class="mono">Fig. 11</span> Layout of the amplifier. PMOS array with its N-well ring above, NMOS array with its substrate ring below.</figcaption></figure>
+
+    <div class="cols block">
+      <div class="stack">
+        <div class="tablewrap">
+          <table>
+            <caption>Pre-layout against post-layout</caption>
+            <thead><tr><th></th><th class="num">Pre</th><th class="num">Post</th><th class="num">Spec</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gain (V/V)</th><td class="num">107.74</td><td class="num">129.13</td><td class="num">&ge; 100</td></tr>
+              <tr><th scope="row">Gain (dB)</th><td class="num">40.65</td><td class="num">42.22</td><td class="num"></td></tr>
+              <tr><th scope="row">&minus;3 dB bandwidth (MHz)</th><td class="num">7.6</td><td class="num">5.5</td><td class="num"></td></tr>
+              <tr><th scope="row">Gain-bandwidth (MHz)</th><td class="num">819</td><td class="num">710</td><td class="num"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Gain rises because layout-dependent effects (STI stress, well proximity) lower the output conductance. Bandwidth falls because 4.82 fF of extracted capacitance sits on the high-impedance output node. DRC 0, LVS clean, PEX over six nets.</p>
+      </div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/cs-ac.png" width="1159" height="389" alt="Pre-layout and post-layout AC magnitude of the common-source amplifier, 107.74 V/V before layout and 129.13 V/V after" class="zoom " data-full="img/cs-ac.png" data-cap="Pre-layout and post-layout AC magnitude of the common-source amplifier, 107.74 V/V before layout and 129.13 V/V after"></div><figcaption><span class="mono">Fig. 12</span> AC magnitude, pre-layout against post-layout extraction.</figcaption></figure></div>
+    </div>
+    <div class="block"><h3>Verification records</h3><ul class="thumbs"><li><button type="button" class="thumb" data-full="img/cs-drc.png" data-cap="DRC"><span class="thumb-img"><img src="img/cs-drc.png" width="1039" height="624" alt=""></span><span class="thumb-label mono">DRC</span></button></li><li><button type="button" class="thumb" data-full="img/cs-lvs.png" data-cap="LVS"><span class="thumb-img"><img src="img/cs-lvs.png" width="1039" height="646" alt=""></span><span class="thumb-label mono">LVS</span></button></li><li><button type="button" class="thumb" data-full="img/cs-pex.png" data-cap="PEX"><span class="thumb-img"><img src="img/cs-pex.png" width="1023" height="407" alt=""></span><span class="thumb-label mono">PEX</span></button></li></ul></div>
+  </div>
+</section>
+
+<!-- STD -->
+<section class="sheet" id="std">
+  <div class="wrap">
+    <div class="sheet-head"><h2>Standard cells</h2><span class="meta mono">Layout labs · National Telecommunication Institute · 65 nm CMOS, 1.2 V</span></div>
+    <div class="cols">
+      <div>
+        <p>Five cells. The SR latch is two cross-coupled NAND2 gates. The D flip-flop is a master-slave pair built from four transmission gates and four inverters, so the inverter and transmission gate are shown next to it.</p>
+        <p>NAND2 uses W = 1 &micro;m with two fingers and L = 60 nm on both device types. Testbenches drive 50 ps edges from a 1.2 V supply, and the flip-flop outputs carry 5 fF loads.</p>
+      </div>
+      <div>
+        <h3>Verification</h3>
+        <p>On NAND2, the SR latch and the D flip-flop, Calibre DRC reports 0 results, LVS returns Clean and PEX extracts every net. Each of the three was then simulated again with the extracted netlist, and the delays below compare that run with the schematic.</p>
+      </div>
+    </div>
+    <div class="cells"><figure class="fig cell"><div class="plate ink"><img src="img/inv-layout.png" width="210" height="554" alt="Inverter layout" class="zoom " data-full="img/inv-layout.png" data-cap="Inverter layout"></div><figcaption><span class="mono">Fig. 13</span> Inverter</figcaption></figure><figure class="fig cell"><div class="plate ink"><img src="img/tg-layout.png" width="330" height="558" alt="Transmission gate layout" class="zoom " data-full="img/tg-layout.png" data-cap="Transmission gate layout"></div><figcaption><span class="mono">Fig. 14</span> Transmission gate</figcaption></figure><figure class="fig cell"><div class="plate ink"><img src="img/nand-layout.png" width="193" height="502" alt="NAND2 layout" class="zoom " data-full="img/nand-layout.png" data-cap="NAND2 layout"></div><figcaption><span class="mono">Fig. 15</span> NAND2</figcaption></figure><figure class="fig cell"><div class="plate ink"><img src="img/sr-layout.png" width="336" height="492" alt="SR latch layout" class="zoom " data-full="img/sr-layout.png" data-cap="SR latch layout"></div><figcaption><span class="mono">Fig. 16</span> SR latch</figcaption></figure><figure class="fig cell"><div class="plate ink"><img src="img/dff-layout.png" width="426" height="550" alt="D flip-flop layout" class="zoom " data-full="img/dff-layout.png" data-cap="D flip-flop layout"></div><figcaption><span class="mono">Fig. 17</span> D flip-flop</figcaption></figure></div>
+
+    <div class="block tablewrap">
+      <table>
+        <caption>Delay, pre-layout against post-layout (ps)</caption>
+        <thead><tr><th>Measurement</th><th class="num">Pre</th><th class="num">Post</th><th class="num">Change</th></tr></thead>
+        <tbody><tr><th scope="row">NAND2, fall delay</th><td class="num">8.681</td><td class="num">11.39</td><td class="num">+31%</td></tr><tr><th scope="row">NAND2, rise delay</th><td class="num">2.707</td><td class="num">5.898</td><td class="num">+118%</td></tr><tr><th scope="row">SR latch, S to Q rise</th><td class="num">21.35</td><td class="num">27.48</td><td class="num">+29%</td></tr><tr><th scope="row">SR latch, S to QB fall</th><td class="num">34.87</td><td class="num">48.74</td><td class="num">+40%</td></tr><tr><th scope="row">SR latch, R to QB rise</th><td class="num">23.59</td><td class="num">29.76</td><td class="num">+26%</td></tr><tr><th scope="row">SR latch, R to Q fall</th><td class="num">38</td><td class="num">52.16</td><td class="num">+37%</td></tr><tr><th scope="row">D flip-flop, rise delay</th><td class="num">23.3</td><td class="num">32.15</td><td class="num">+38%</td></tr><tr><th scope="row">D flip-flop, fall delay</th><td class="num">24.1</td><td class="num">33.67</td><td class="num">+40%</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">The NAND2 rise delay shows the largest relative change because its pre-layout value is only 2.7 ps, so a few extracted femtofarads weigh more.</p>
+    <div class="block"><h3>Verification records</h3><ul class="thumbs"><li><button type="button" class="thumb" data-full="img/nand-drc.png" data-cap="NAND2 · DRC"><span class="thumb-img"><img src="img/nand-drc.png" width="1126" height="802" alt=""></span><span class="thumb-label mono">NAND2 · DRC</span></button></li><li><button type="button" class="thumb" data-full="img/nand-lvs.png" data-cap="NAND2 · LVS"><span class="thumb-img"><img src="img/nand-lvs.png" width="1129" height="625" alt=""></span><span class="thumb-label mono">NAND2 · LVS</span></button></li><li><button type="button" class="thumb" data-full="img/nand-pex.png" data-cap="NAND2 · PEX"><span class="thumb-img"><img src="img/nand-pex.png" width="1130" height="502" alt=""></span><span class="thumb-label mono">NAND2 · PEX</span></button></li><li><button type="button" class="thumb" data-full="img/nand-post.png" data-cap="NAND2 · waveform"><span class="thumb-img"><img src="img/nand-post.png" width="1914" height="589" alt=""></span><span class="thumb-label mono">NAND2 · waveform</span></button></li><li><button type="button" class="thumb" data-full="img/sr-drc.png" data-cap="SR · DRC"><span class="thumb-img"><img src="img/sr-drc.png" width="1125" height="784" alt=""></span><span class="thumb-label mono">SR · DRC</span></button></li><li><button type="button" class="thumb" data-full="img/sr-lvs.png" data-cap="SR · LVS"><span class="thumb-img"><img src="img/sr-lvs.png" width="1129" height="619" alt=""></span><span class="thumb-label mono">SR · LVS</span></button></li><li><button type="button" class="thumb" data-full="img/sr-pex.png" data-cap="SR · PEX"><span class="thumb-img"><img src="img/sr-pex.png" width="1131" height="539" alt=""></span><span class="thumb-label mono">SR · PEX</span></button></li><li><button type="button" class="thumb" data-full="img/sr-post.png" data-cap="SR · waveforms"><span class="thumb-img"><img src="img/sr-post.png" width="1914" height="589" alt=""></span><span class="thumb-label mono">SR · waveforms</span></button></li><li><button type="button" class="thumb" data-full="img/dff-drc.png" data-cap="DFF · DRC"><span class="thumb-img"><img src="img/dff-drc.png" width="1126" height="797" alt=""></span><span class="thumb-label mono">DFF · DRC</span></button></li><li><button type="button" class="thumb" data-full="img/dff-lvs.png" data-cap="DFF · LVS"><span class="thumb-img"><img src="img/dff-lvs.png" width="919" height="766" alt=""></span><span class="thumb-label mono">DFF · LVS</span></button></li><li><button type="button" class="thumb" data-full="img/dff-pex.png" data-cap="DFF · PEX"><span class="thumb-img"><img src="img/dff-pex.png" width="1129" height="773" alt=""></span><span class="thumb-label mono">DFF · PEX</span></button></li><li><button type="button" class="thumb" data-full="img/dff-post.png" data-cap="DFF · waveforms"><span class="thumb-img"><img src="img/dff-post.png" width="1914" height="589" alt=""></span><span class="thumb-label mono">DFF · waveforms</span></button></li></ul></div>
+  </div>
+</section>
+
+<section class="sheet" id="experience">
+  <div class="wrap">
+    <div class="sheet-head"><h2>Experience and training</h2></div>
+    <div class="rows">
+      <div>
+        <div class="when">Oct 2026 – present</div>
+        <div>
+          <h3 class="job">Analog and Mixed-Signal IC Design &amp; Career Development Trainee</h3>
+          <p class="org">National Telecommunication Institute (NTI)</p>
+          <ul>
+            <li>Full-custom layout workflows: floorplanning, routing, DRC, LVS, PEX and post-layout simulation toward GDSII readiness.</li>
+            <li>Design, simulation and verification of op-amps, LDO regulators, bandgap references, VCOs, PLLs and ADCs/DACs.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="when">Apr – May 2025</div>
+        <div>
+          <h3 class="job">Analog and Mixed-Signal IC Design Intern</h3>
+          <p class="org"><a href="https://bsisemi.com/">BSI Semi</a>, China</p>
+          <ul>
+            <li>Part of the DCXO migration to 65 nm CMOS in Cadence Virtuoso.</li>
+            <li>Redesigned and verified transistor-level sub-blocks: crystal oscillator, RSSI, frequency doubler and pre-buffer.</li>
+            <li>Device sizing, bias optimisation, PVT corners and Monte Carlo analysis. Tuned the delay chain and calibration logic for stable duty cycle, and debugged timing in the mixed-signal calibration path.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="when">Sep 2023 – May 2024</div>
+        <div>
+          <h3 class="job">RF and Analog IC Design Trainee, intensive program</h3>
+          <p class="org">Center of Nanoelectronics and Devices (CND), American University in Cairo</p>
+          <ul>
+            <li>Physical layout and verification with Virtuoso, Calibre, EMX and CST.</li>
+            <li>Two-stage Miller-compensated OTAs and fully differential folded-cascode OTAs with CMFB, sized with gm/ID.</li>
+            <li>Low-power 1-bit and 4-bit ALUs laid out and verified in 65 nm TSMC, plus a synthesizable 8-bit ALU in Tanner EDA, QuestaSim and Intel Quartus.</li>
+            <li>Certified by the Ministry of Communications and Information Technology (MCIT), Egypt. <a href="https://drive.google.com/file/d/1uODajdh8P9LU10kFn2LD00DeStelg8Ud/view">Certificate</a></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="when">Sep 2023 – May 2024</div>
+        <div>
+          <h3 class="job">Analog IC Design Workshop</h3>
+          <p class="org">90-hour hands-on course</p>
+          <ul>
+            <li>Transistor-level design with gm/ID, feedback stability and frequency compensation. Cascode amplifiers, current mirrors, differential pairs and CMFB loops in Virtuoso.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="when">Oct 2023 – Jul 2024</div>
+        <div>
+          <h3 class="job">Graduation project: 10 Gbps optical receiver front-end</h3>
+          <p class="org">Zagazig University, graded 199 / 200</p>
+          <ul>
+            <li>Designed, integrated and verified the front-end at transistor and layout level in 65 nm CMOS. Laid out and designed the transimpedance amplifier core for high speed, wide bandwidth and low noise.</li>
+            <li>Led the team through system integration and architecture.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="when">2024</div>
+        <div>
+          <h3 class="job">B.Sc. Electronics and Communication Engineering</h3>
+          <p class="org">Zagazig University, GPA 3.05 / 4.0</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="skills">
+  <div class="wrap">
+    <div class="sheet-head"><h2>Skills</h2></div>
+    <div class="skills">
+      <div><h3>Layout and verification</h3><p>Floorplanning, placement and routing. DRC, LVS, ERC. Parasitic extraction and post-layout simulation. Common-centroid and interdigitated matching, guard rings, shielding, high-speed and RF layout, EM and IR-drop analysis.</p></div>
+      <div><h3>Foundries and PDKs</h3><p>TSMC 180, 65, 55 and 40 nm. UMC 65 nm.</p></div>
+      <div><h3>Tools</h3><p>Cadence Virtuoso, Calibre, Tanner EDA (L-Edit), EMX, ADS, CST, MATLAB, Octave, QuestaSim, Intel Quartus, LTspice, Multisim, Xschem, NgSpice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2 style="margin-bottom:18px">Contact</h2>
+      <div class="mail" id="mail">m.3mad2001@gmail.com</div>
+      <button type="button" class="copy" id="copy">Copy address</button>
+    </div>
+    <div>
+      <dl class="titleblock">
+        <div><dt>Phone</dt><dd>+20 102 281 6361</dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mohamed-emad0/">mohamed-emad0</a></dd></div>
+        <div><dt>Location</dt><dd>Cairo, Egypt</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Mohamed Emad Helmy Abdul Latif · Analog &amp; Mixed-Signal IC Layout · 2026</div>
+</footer>
+
+<dialog id="lb" aria-label="Enlarged figure">
+  <div class="lb-body">
+    <div class="lb-bar"><span class="mono" id="lbcap"></span><button type="button" id="lbclose">Close</button></div>
+    <div class="lb-scroll"><img id="lbimg" alt=""></div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var lb = document.getElementById('lb'), im = document.getElementById('lbimg'), cap = document.getElementById('lbcap');
+  function open(src, text) {
+    im.src = src; im.alt = text || ''; cap.textContent = text || '';
+    if (lb.showModal) { lb.showModal(); } else { lb.setAttribute('open', ''); }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-full]');
+    if (t) { open(t.getAttribute('data-full'), t.getAttribute('data-cap')); }
+  });
+  document.getElementById('lbclose').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) { lb.close(); } });
+  var btn = document.getElementById('copy'), mail = document.getElementById('mail');
+  btn.addEventListener('click', function () {
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy address'; }, 1600); };
+    try {
+      navigator.clipboard.writeText(mail.textContent.trim()).then(done, function () {
+        var r = document.createRange(); r.selectNodeContents(mail); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      });
+    } catch (err) {
+      var r = document.createRange(); r.selectNodeContents(mail); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+  });
+})();
+</script>
+
+</body></html>
