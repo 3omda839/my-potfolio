@@ -1,18 +1,21 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Emad | Analog &amp; Mixed-Signal IC Layout Engineer</title>
 <meta name="description" content="Portfolio of Mohamed Emad, analog and mixed-signal IC layout engineer: full-custom layout, DRC, LVS, PEX and post-layout simulation in 65 nm CMOS.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Emad Portfolio">
 <meta property="og:title" content="Mohamed Emad | Analog &amp; Mixed-Signal IC Layout Engineer">
-<meta property="og:description" content="Full-custom layout of analog and mixed-signal blocks in CMOS: VGA, folded-cascode OTA, active-load amplifier and standard cells.">
+<meta property="og:description" content="Full-custom layout of analog and mixed-signal blocks in CMOS: bandgap reference, VGA, folded-cascode OTA, active-load amplifier and standard cells.">
 <meta property="og:url" content="https://mohamedemad-portfolio.vercel.app/">
 <meta property="og:image" content="https://mohamedemad-portfolio.vercel.app/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Mohamed Emad, Analog and Mixed-Signal IC Layout Engineer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mohamedemad-portfolio.vercel.app/preview.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="twitter:image" content="https://mohamedemad-portfolio.vercel.app/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -184,6 +187,8 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
+</head>
+<body>
 
 <header class="top">
   <div class="wrap bar">
@@ -202,7 +207,7 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
   <div>
     <h1>Mohamed Emad</h1>
     <p class="role">Analog &amp; Mixed-Signal IC Layout Engineer</p>
-    <p class="lede">I do full-custom layout of analog and mixed-signal blocks in CMOS, from floorplan to DRC, LVS and parasitic extraction, and I check every block with post-layout simulation. This page collects the layouts I can show: a 10.5 GHz variable gain amplifier, a folded-cascode OTA with common-mode feedback, an active-load amplifier, and a set of standard cells.</p>
+    <p class="lede">I do full-custom layout of analog and mixed-signal blocks in CMOS, from floorplan to DRC, LVS and parasitic extraction, and I check every block with post-layout simulation. This page collects the layouts I can show: a sub-1 V bandgap reference, a 10.5 GHz variable gain amplifier, a folded-cascode OTA with common-mode feedback, an active-load amplifier, and a set of standard cells.</p>
     <ul class="links">
       <li><a href="#contact">m.3mad2001@gmail.com</a></li>
       <li><a href="https://www.linkedin.com/in/mohamed-emad0/">LinkedIn</a></li>
@@ -227,6 +232,7 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
       <table class="index">
         <thead><tr><th>Block</th><th>Context</th><th>Process</th><th>Verification</th><th>Post-layout result</th></tr></thead>
         <tbody>
+          <tr><th scope="row"><a href="#bgr">Sub-1 V bandgap reference (BGR)</a></th><td>PMU Lab 1, NTI</td><td>65 nm CMOS, 1.2 V</td><td>DRC 0, LVS clean, PEX</td><td>VREF 793 to 827 mV over 15 corners, PSRR above 28 dB</td></tr>
           <tr><th scope="row"><a href="#vga">Three-stage current-steering VGA</a></th><td>Graduation project, Zagazig University</td><td>65 nm CMOS</td><td>DRC 0, LVS clean, PEX</td><td>12.72 dB gain, 10.5 GHz bandwidth (spec 12 dB, 8 GHz)</td></tr>
           <tr><th scope="row"><a href="#ota">Folded-cascode OTA with CMFB</a></th><td>Analog IC layout final project, AUC / CND</td><td>UMC PDK</td><td>DRC 1 density flag, LVS clean, PEX</td><td>57.53 dB open-loop gain (57.22 dB pre-layout)</td></tr>
           <tr><th scope="row"><a href="#cs">Active-load common-source amplifier</a></th><td>Lab 03, NTI</td><td>TSMC 65 nm, 2.5 V devices</td><td>DRC 0, LVS clean, PEX</td><td>129.13 V/V gain (spec 100 V/V)</td></tr>
@@ -234,6 +240,77 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
         </tbody>
       </table>
     </div>
+  </div>
+</section>
+
+<!-- BGR -->
+<section class="sheet" id="bgr">
+  <div class="wrap">
+    <div class="sheet-head"><h2>Sub-1 V bandgap reference</h2><span class="meta mono">PMU Lab 1 · National Telecommunication Institute · 65 nm CMOS, 1.2 V supply</span></div>
+    <div class="cols">
+      <div>
+        <p>A Banba current-mode bandgap reference that produces 0.8 V from a 1.2 V supply. The core uses a vertical PNP pair with an 8:1 emitter ratio, poly resistors, a 5T OTA as the amplifier, and an inverter-based start-up circuit. A 10 &times; 10 &micro;m MIM capacitor unit, 70 in parallel, is added at the amplifier output.</p>
+        <p>I did the design and the layout. The whole cell measures 161.08 &times; 89.43 &micro;m.</p>
+        <h3>Layout approach</h3>
+        <ul class="plain">
+          <li>PNP pair in a 5 &times; 5 array: the single unit Q0 in the centre, eight Q1 units around it for the 8:1 ratio, and a ring of dummies outside. This keeps the ratio centred on one point.</li>
+          <li>Resistors R1 to R4 drawn from poly segments of one unit length, with dummy resistors (RD) on every side of the strings.</li>
+          <li>OTA input pair and mirror load both cross-coupled: the NMOS pair across eight rows, the PMOS load as a 2 &times; 2 quad, with dummy columns on both ends and separate VDD and VSS rails between rows.</li>
+          <li>Start-up circuit beside the OTA. The MIM capacitor array is drawn over the resistor and PNP area, so it adds no footprint.</li>
+        </ul>
+      </div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/bgr-floorplan.png" width="1058" height="1125" alt="Floorplan of the bandgap reference: 5T OTA and start-up circuit on top, resistor strings, MIM capacitor and a PNP array below" class="zoom " data-full="img/bgr-floorplan.png" data-cap="Floorplan of the bandgap reference: 5T OTA and start-up circuit on top, resistor strings, MIM capacitor and a PNP array below"></div><figcaption><span class="mono">Fig. 1</span> Floorplan. 5T OTA and start-up circuit at the top, resistors R1 to R4 below them, the PNP array under the resistors, and the MIM capacitor drawn over that area.</figcaption></figure></div>
+    </div>
+    <div class="figrow"><figure class="fig "><div class="plate ink"><img src="img/bgr-layout.png" width="615" height="1022" alt="Layout of the bandgap reference in Cadence Virtuoso, 161.08 by 89.43 micrometres" class="zoom " data-full="img/bgr-layout.png" data-cap="Layout of the bandgap reference in Cadence Virtuoso, 161.08 by 89.43 micrometres"></div><figcaption><span class="mono">Fig. 2</span> Complete layout, 161.08 &times; 89.43 &micro;m.</figcaption></figure><div class="stack"><figure class="fig "><div class="plate paper"><img src="img/bgr-temp.png" width="1552" height="677" alt="Reference voltage against temperature from minus 40 to 125 degrees Celsius across process corners and supply voltages" class="zoom " data-full="img/bgr-temp.png" data-cap="Reference voltage against temperature from minus 40 to 125 degrees Celsius across process corners and supply voltages"></div><figcaption><span class="mono">Fig. 4</span> VREF against temperature, &minus;40 to 125 &deg;C. Each strip is one corner and supply combination, and each strip has its own vertical scale.</figcaption></figure><figure class="fig "><div class="plate paper"><img src="img/bgr-psr.png" width="1916" height="829" alt="Power supply rejection of the bandgap reference from 1 Hz to 10 GHz across fifteen corner and supply combinations" class="zoom " data-full="img/bgr-psr.png" data-cap="Power supply rejection of the bandgap reference from 1 Hz to 10 GHz across fifteen corner and supply combinations"></div><figcaption><span class="mono">Fig. 5</span> Supply rejection from 1 Hz to 10 GHz, five process corners at three supply voltages.</figcaption></figure></div></div>
+    <figure class="fig wide"><div class="plate ink"><img src="img/bgr-ota-layout.png" width="1628" height="1075" alt="Layout of the 5T OTA used inside the bandgap reference" class="zoom " data-full="img/bgr-ota-layout.png" data-cap="Layout of the 5T OTA used inside the bandgap reference"></div><figcaption><span class="mono">Fig. 3</span> 5T OTA layout. The input pair is cross-coupled across eight rows; the mirror load sits in its own guard-ringed row above.</figcaption></figure>
+    <div class="figrow">
+      <div class="stack">
+        <div class="tablewrap">
+          <table>
+            <caption>Calibre LVS, top level</caption>
+            <thead><tr><th></th><th class="num">Layout</th><th class="num">Source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nets</th><td class="num">12</td><td class="num">12</td></tr>
+              <tr><th scope="row">Instances</th><td class="num">93</td><td class="num">93</td></tr>
+              <tr><th scope="row">Ports</th><td class="num">5</td><td class="num">5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="tablewrap">
+          <table>
+            <caption>Calibre PEX, selected nets</caption>
+            <thead><tr><th>Net</th><th class="num">R count</th><th class="num">C + CC (fF)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">VREF</th><td class="num">88</td><td class="num">12.67</td></tr>
+              <tr><th scope="row">VDD</th><td class="num">3193</td><td class="num">256.8</td></tr>
+              <tr><th scope="row">VSS</th><td class="num">17026</td><td class="num">384.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">DRC reports 0 results. The layout is extracted with resistance, capacitance and coupling, and the OTA gain was simulated before and after extraction.</p>
+      </div>
+    </div>
+    <div class="block">
+      <div class="tablewrap">
+        <table>
+          <caption>Specifications over 15 corners (5 process corners &times; VDD 1.08, 1.2, 1.32 V)</caption>
+          <thead><tr><th>Measurement</th><th class="num">Spec</th><th class="num">Pre-layout</th><th class="num">Post-layout</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">VREF spread, D_VREF (mV)</th><td class="num">&lt; 30</td><td class="num">4.47 to 13.12</td><td class="num">4.42 to 13.13</td></tr>
+            <tr><th scope="row">VREF over all corners (mV)</th><td class="num">range</td><td class="num">793.8 to 827.5</td><td class="num">792.9 to 826.9</td></tr>
+            <tr><th scope="row">Phase margin (&deg;)</th><td class="num">&gt; 45</td><td class="num">50.7 to 56.88</td><td class="num">66.2 to 68.93</td></tr>
+            <tr><th scope="row">PSRR (dB)</th><td class="num">&gt; 25</td><td class="num">28.36 to 37.29</td><td class="num">28.48 to 37.37</td></tr>
+            <tr><th scope="row">Total current (&micro;A)</th><td class="num">&lt; 30</td><td class="num">12.71 to 25.5</td><td class="num">12.68 to 25.28</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">D_VREF, phase margin, PSRR and total current pass in every corner in both runs. The VREF range check is marked &ldquo;near&rdquo; by ADE in both runs, at the slow-process, high-supply corners.</p>
+    </div>
+    <figure class="fig wide"><div class="plate paper"><img src="img/bgr-pre.png" width="2000" height="879" alt="ADE Assembler results table of the bandgap reference before layout, fifteen process and supply corners with pass and fail status" class="zoom " data-full="img/bgr-pre.png" data-cap="ADE Assembler results table of the bandgap reference before layout, fifteen process and supply corners with pass and fail status"></div><figcaption><span class="mono">Fig. 6</span> Pre-layout results in ADE Assembler: five process corners at 1.08 V, 1.2 V and 1.32 V.</figcaption></figure>
+    <figure class="fig wide"><div class="plate paper"><img src="img/bgr-post.png" width="2000" height="871" alt="ADE Assembler results table of the bandgap reference after parasitic extraction, fifteen process and supply corners" class="zoom " data-full="img/bgr-post.png" data-cap="ADE Assembler results table of the bandgap reference after parasitic extraction, fifteen process and supply corners"></div><figcaption><span class="mono">Fig. 7</span> Post-layout results with the extracted netlist, same fifteen corners.</figcaption></figure>
+    <div class="block"><h3>Verification records</h3><ul class="thumbs"><li><button type="button" class="thumb" data-full="img/bgr-drc.png" data-cap="DRC"><span class="thumb-img"><img src="img/bgr-drc.png" width="2000" height="705" alt=""></span><span class="thumb-label mono">DRC</span></button></li><li><button type="button" class="thumb" data-full="img/bgr-lvs.png" data-cap="LVS"><span class="thumb-img"><img src="img/bgr-lvs.png" width="2000" height="1069" alt=""></span><span class="thumb-label mono">LVS</span></button></li><li><button type="button" class="thumb" data-full="img/bgr-pex.png" data-cap="PEX"><span class="thumb-img"><img src="img/bgr-pex.png" width="2000" height="647" alt=""></span><span class="thumb-label mono">PEX</span></button></li><li><button type="button" class="thumb" data-full="img/bgr-ota-gain.png" data-cap="OTA gain, pre and post"><span class="thumb-img"><img src="img/bgr-ota-gain.png" width="1916" height="829" alt=""></span><span class="thumb-label mono">OTA gain, pre and post</span></button></li></ul></div>
   </div>
 </section>
 
@@ -253,9 +330,9 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
           <li>Poly load resistors above the transistor arrays, guard rings tied to GND around the NMOS arrays.</li>
         </ul>
       </div>
-      <div><figure class="fig "><div class="plate paper"><img src="img/vga-floorplan.png" width="1488" height="497" alt="Floorplan of one VGA stage: transistor groups M1 to M12 and edge dummies, mirrored about a vertical axis" class="zoom " data-full="img/vga-floorplan.png" data-cap="Floorplan of one VGA stage: transistor groups M1 to M12 and edge dummies, mirrored about a vertical axis"></div><figcaption><span class="mono">Fig. 1</span> Floorplan of one stage. Top block: input pair, control pairs, level shifters. Bottom block: tail source and current mirrors. Grey cells are dummies.</figcaption></figure></div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/vga-floorplan.png" width="1488" height="497" alt="Floorplan of one VGA stage: transistor groups M1 to M12 and edge dummies, mirrored about a vertical axis" class="zoom " data-full="img/vga-floorplan.png" data-cap="Floorplan of one VGA stage: transistor groups M1 to M12 and edge dummies, mirrored about a vertical axis"></div><figcaption><span class="mono">Fig. 8</span> Floorplan of one stage. Top block: input pair, control pairs, level shifters. Bottom block: tail source and current mirrors. Grey cells are dummies.</figcaption></figure></div>
     </div>
-    <div class="figrow"><figure class="fig "><div class="plate paper"><img src="img/vga-layout-1.png" width="648" height="576" alt="Layout of one VGA stage in Cadence Virtuoso, 23.77 by 21.2 micrometres" class="zoom " data-full="img/vga-layout-1.png" data-cap="Layout of one VGA stage in Cadence Virtuoso, 23.77 by 21.2 micrometres"></div><figcaption><span class="mono">Fig. 2</span> One stage, 23.77 &times; 21.2 &micro;m, with the load resistors on top and guard-ringed NMOS arrays below.</figcaption></figure><figure class="fig "><div class="plate paper"><img src="img/vga-layout-3.png" width="1586" height="485" alt="Layout of the three-stage VGA, three identical stages side by side" class="zoom " data-full="img/vga-layout-3.png" data-cap="Layout of the three-stage VGA, three identical stages side by side"></div><figcaption><span class="mono">Fig. 3</span> Three identical stages placed side by side and connected.</figcaption></figure></div>
+    <div class="figrow"><figure class="fig "><div class="plate paper"><img src="img/vga-layout-1.png" width="648" height="576" alt="Layout of one VGA stage in Cadence Virtuoso, 23.77 by 21.2 micrometres" class="zoom " data-full="img/vga-layout-1.png" data-cap="Layout of one VGA stage in Cadence Virtuoso, 23.77 by 21.2 micrometres"></div><figcaption><span class="mono">Fig. 9</span> One stage, 23.77 &times; 21.2 &micro;m, with the load resistors on top and guard-ringed NMOS arrays below.</figcaption></figure><figure class="fig "><div class="plate paper"><img src="img/vga-layout-3.png" width="1586" height="485" alt="Layout of the three-stage VGA, three identical stages side by side" class="zoom " data-full="img/vga-layout-3.png" data-cap="Layout of the three-stage VGA, three identical stages side by side"></div><figcaption><span class="mono">Fig. 10</span> Three identical stages placed side by side and connected.</figcaption></figure></div>
 
     <div class="cols block">
       <div class="stack">
@@ -284,7 +361,7 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
           </table>
         </div>
       </div>
-      <div><figure class="fig "><div class="plate paper"><img src="img/vga-post-3.png" width="1884" height="676" alt="Pre-layout and post-layout AC response of the three-stage VGA: 12.28 dB and 19.5 GHz before layout, 12.72 dB and 10.5 GHz after" class="zoom " data-full="img/vga-post-3.png" data-cap="Pre-layout and post-layout AC response of the three-stage VGA: 12.28 dB and 19.5 GHz before layout, 12.72 dB and 10.5 GHz after"></div><figcaption><span class="mono">Fig. 4</span> Three-stage AC response, pre-layout against post-layout extraction.</figcaption></figure></div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/vga-post-3.png" width="1884" height="676" alt="Pre-layout and post-layout AC response of the three-stage VGA: 12.28 dB and 19.5 GHz before layout, 12.72 dB and 10.5 GHz after" class="zoom " data-full="img/vga-post-3.png" data-cap="Pre-layout and post-layout AC response of the three-stage VGA: 12.28 dB and 19.5 GHz before layout, 12.72 dB and 10.5 GHz after"></div><figcaption><span class="mono">Fig. 11</span> Three-stage AC response, pre-layout against post-layout extraction.</figcaption></figure></div>
     </div>
     <div class="block"><h3>Verification records</h3><ul class="thumbs"><li><button type="button" class="thumb" data-full="img/vga-drc-1.png" data-cap="One stage · DRC"><span class="thumb-img"><img src="img/vga-drc-1.png" width="817" height="532" alt=""></span><span class="thumb-label mono">One stage · DRC</span></button></li><li><button type="button" class="thumb" data-full="img/vga-lvs-1.png" data-cap="One stage · LVS"><span class="thumb-img"><img src="img/vga-lvs-1.png" width="466" height="532" alt=""></span><span class="thumb-label mono">One stage · LVS</span></button></li><li><button type="button" class="thumb" data-full="img/vga-drc-3.png" data-cap="Three stage · DRC"><span class="thumb-img"><img src="img/vga-drc-3.png" width="481" height="627" alt=""></span><span class="thumb-label mono">Three stage · DRC</span></button></li><li><button type="button" class="thumb" data-full="img/vga-lvs-3.png" data-cap="Three stage · LVS"><span class="thumb-img"><img src="img/vga-lvs-3.png" width="1067" height="748" alt=""></span><span class="thumb-label mono">Three stage · LVS</span></button></li><li><button type="button" class="thumb" data-full="img/vga-post-1.png" data-cap="One stage · AC"><span class="thumb-img"><img src="img/vga-post-1.png" width="1910" height="676" alt=""></span><span class="thumb-label mono">One stage · AC</span></button></li></ul></div>
   </div>
@@ -305,10 +382,10 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
           <li>CMFB: poly resistor string R0 to R3 above PMOS and NMOS arrays interdigitated the same way.</li>
         </ul>
       </div>
-      <div><figure class="fig "><div class="plate paper"><img src="img/ota-floorplan.png" width="1165" height="487" alt="Floorplan of the folded-cascode OTA core, four PMOS rows above two NMOS rows with edge dummies" class="zoom " data-full="img/ota-floorplan.png" data-cap="Floorplan of the folded-cascode OTA core, four PMOS rows above two NMOS rows with edge dummies"></div><figcaption><span class="mono">Fig. 5</span> OTA core floorplan. PMOS array (pink frame) above the NMOS array (blue frame), mirrored about the centre line.</figcaption></figure></div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/ota-floorplan.png" width="1165" height="487" alt="Floorplan of the folded-cascode OTA core, four PMOS rows above two NMOS rows with edge dummies" class="zoom " data-full="img/ota-floorplan.png" data-cap="Floorplan of the folded-cascode OTA core, four PMOS rows above two NMOS rows with edge dummies"></div><figcaption><span class="mono">Fig. 12</span> OTA core floorplan. PMOS array (pink frame) above the NMOS array (blue frame), mirrored about the centre line.</figcaption></figure></div>
     </div>
-    <figure class="fig wide"><div class="plate paper"><img src="img/ota-layout.png" width="1498" height="360" alt="Layout of the folded-cascode OTA core in Cadence Virtuoso" class="zoom " data-full="img/ota-layout.png" data-cap="Layout of the folded-cascode OTA core in Cadence Virtuoso"></div><figcaption><span class="mono">Fig. 6</span> OTA core layout. Each array sits inside its own guard ring (VDD on the PMOS array, GND on the NMOS array).</figcaption></figure>
-    <div class="figrow"><figure class="fig "><div class="plate paper"><img src="img/cmfb-floorplan.png" width="828" height="626" alt="Floorplan of the common-mode feedback block with resistor string R0 to R3 above PMOS and NMOS arrays" class="zoom " data-full="img/cmfb-floorplan.png" data-cap="Floorplan of the common-mode feedback block with resistor string R0 to R3 above PMOS and NMOS arrays"></div><figcaption><span class="mono">Fig. 7</span> CMFB floorplan. Resistor string R0 to R3 on top, PMOS array in the middle, NMOS array below.</figcaption></figure><figure class="fig "><div class="plate paper"><img src="img/cmfb-layout.png" width="702" height="415" alt="Layout of the common-mode feedback block" class="zoom " data-full="img/cmfb-layout.png" data-cap="Layout of the common-mode feedback block"></div><figcaption><span class="mono">Fig. 8</span> CMFB layout. The large block at the top is the poly resistor string.</figcaption></figure></div>
+    <figure class="fig wide"><div class="plate paper"><img src="img/ota-layout.png" width="1498" height="360" alt="Layout of the folded-cascode OTA core in Cadence Virtuoso" class="zoom " data-full="img/ota-layout.png" data-cap="Layout of the folded-cascode OTA core in Cadence Virtuoso"></div><figcaption><span class="mono">Fig. 13</span> OTA core layout. Each array sits inside its own guard ring (VDD on the PMOS array, GND on the NMOS array).</figcaption></figure>
+    <div class="figrow"><figure class="fig "><div class="plate paper"><img src="img/cmfb-floorplan.png" width="828" height="626" alt="Floorplan of the common-mode feedback block with resistor string R0 to R3 above PMOS and NMOS arrays" class="zoom " data-full="img/cmfb-floorplan.png" data-cap="Floorplan of the common-mode feedback block with resistor string R0 to R3 above PMOS and NMOS arrays"></div><figcaption><span class="mono">Fig. 14</span> CMFB floorplan. Resistor string R0 to R3 on top, PMOS array in the middle, NMOS array below.</figcaption></figure><figure class="fig "><div class="plate paper"><img src="img/cmfb-layout.png" width="702" height="415" alt="Layout of the common-mode feedback block" class="zoom " data-full="img/cmfb-layout.png" data-cap="Layout of the common-mode feedback block"></div><figcaption><span class="mono">Fig. 15</span> CMFB layout. The large block at the top is the poly resistor string.</figcaption></figure></div>
 
     <div class="cols block">
       <div class="stack">
@@ -335,7 +412,7 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
         </div>
         <p class="note">L2.D1 is the rule file's full-chip minimum-density check (10%). It is the only item flagged on each block.</p>
       </div>
-      <div><figure class="fig "><div class="plate paper"><img src="img/ota-post.png" width="1668" height="644" alt="Pre-layout and post-layout open-loop gain of the OTA, 57.22 dB before layout and 57.53 dB after" class="zoom " data-full="img/ota-post.png" data-cap="Pre-layout and post-layout open-loop gain of the OTA, 57.22 dB before layout and 57.53 dB after"></div><figcaption><span class="mono">Fig. 9</span> Open-loop gain, pre-layout against post-layout extraction.</figcaption></figure></div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/ota-post.png" width="1668" height="644" alt="Pre-layout and post-layout open-loop gain of the OTA, 57.22 dB before layout and 57.53 dB after" class="zoom " data-full="img/ota-post.png" data-cap="Pre-layout and post-layout open-loop gain of the OTA, 57.22 dB before layout and 57.53 dB after"></div><figcaption><span class="mono">Fig. 16</span> Open-loop gain, pre-layout against post-layout extraction.</figcaption></figure></div>
     </div>
     <div class="block"><h3>Verification records</h3><ul class="thumbs"><li><button type="button" class="thumb" data-full="img/ota-drc.png" data-cap="OTA · DRC"><span class="thumb-img"><img src="img/ota-drc.png" width="537" height="566" alt=""></span><span class="thumb-label mono">OTA · DRC</span></button></li><li><button type="button" class="thumb" data-full="img/ota-lvs.png" data-cap="OTA · LVS"><span class="thumb-img"><img src="img/ota-lvs.png" width="390" height="505" alt=""></span><span class="thumb-label mono">OTA · LVS</span></button></li><li><button type="button" class="thumb" data-full="img/ota-pex.png" data-cap="OTA · PEX"><span class="thumb-img"><img src="img/ota-pex.png" width="923" height="522" alt=""></span><span class="thumb-label mono">OTA · PEX</span></button></li><li><button type="button" class="thumb" data-full="img/cmfb-drc.png" data-cap="CMFB · DRC"><span class="thumb-img"><img src="img/cmfb-drc.png" width="730" height="585" alt=""></span><span class="thumb-label mono">CMFB · DRC</span></button></li><li><button type="button" class="thumb" data-full="img/cmfb-lvs.png" data-cap="CMFB · LVS"><span class="thumb-img"><img src="img/cmfb-lvs.png" width="623" height="506" alt=""></span><span class="thumb-label mono">CMFB · LVS</span></button></li><li><button type="button" class="thumb" data-full="img/cmfb-pex.png" data-cap="CMFB · PEX"><span class="thumb-img"><img src="img/cmfb-pex.png" width="872" height="752" alt=""></span><span class="thumb-label mono">CMFB · PEX</span></button></li></ul></div>
   </div>
@@ -356,9 +433,9 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
           <li>Double-row guard rings: N-well tied to VDD around the PMOS, P-substrate tied to GND around the NMOS.</li>
         </ul>
       </div>
-      <div><figure class="fig "><div class="plate paper"><img src="img/cs-floorplan.png" width="1159" height="256" alt="Common-centroid floorplan of the active-load common-source amplifier" class="zoom " data-full="img/cs-floorplan.png" data-cap="Common-centroid floorplan of the active-load common-source amplifier"></div><figcaption><span class="mono">Fig. 10</span> Floorplan. PMOS mirror M1, M2, M3 cross-coupled in two rows, NMOS M0 and M4 interleaved, dummies at the edges.</figcaption></figure></div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/cs-floorplan.png" width="1159" height="256" alt="Common-centroid floorplan of the active-load common-source amplifier" class="zoom " data-full="img/cs-floorplan.png" data-cap="Common-centroid floorplan of the active-load common-source amplifier"></div><figcaption><span class="mono">Fig. 17</span> Floorplan. PMOS mirror M1, M2, M3 cross-coupled in two rows, NMOS M0 and M4 interleaved, dummies at the edges.</figcaption></figure></div>
     </div>
-    <figure class="fig wide"><div class="plate ink"><img src="img/cs-layout.png" width="1024" height="415" alt="Layout of the active-load common-source amplifier in Cadence Virtuoso" class="zoom " data-full="img/cs-layout.png" data-cap="Layout of the active-load common-source amplifier in Cadence Virtuoso"></div><figcaption><span class="mono">Fig. 11</span> Layout of the amplifier. PMOS array with its N-well ring above, NMOS array with its substrate ring below.</figcaption></figure>
+    <figure class="fig wide"><div class="plate ink"><img src="img/cs-layout.png" width="1024" height="415" alt="Layout of the active-load common-source amplifier in Cadence Virtuoso" class="zoom " data-full="img/cs-layout.png" data-cap="Layout of the active-load common-source amplifier in Cadence Virtuoso"></div><figcaption><span class="mono">Fig. 18</span> Layout of the amplifier. PMOS array with its N-well ring above, NMOS array with its substrate ring below.</figcaption></figure>
 
     <div class="cols block">
       <div class="stack">
@@ -376,7 +453,7 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
         </div>
         <p class="note">Gain rises because layout-dependent effects (STI stress, well proximity) lower the output conductance. Bandwidth falls because 4.82 fF of extracted capacitance sits on the high-impedance output node. DRC 0, LVS clean, PEX over six nets.</p>
       </div>
-      <div><figure class="fig "><div class="plate paper"><img src="img/cs-ac.png" width="1159" height="389" alt="Pre-layout and post-layout AC magnitude of the common-source amplifier, 107.74 V/V before layout and 129.13 V/V after" class="zoom " data-full="img/cs-ac.png" data-cap="Pre-layout and post-layout AC magnitude of the common-source amplifier, 107.74 V/V before layout and 129.13 V/V after"></div><figcaption><span class="mono">Fig. 12</span> AC magnitude, pre-layout against post-layout extraction.</figcaption></figure></div>
+      <div><figure class="fig "><div class="plate paper"><img src="img/cs-ac.png" width="1159" height="389" alt="Pre-layout and post-layout AC magnitude of the common-source amplifier, 107.74 V/V before layout and 129.13 V/V after" class="zoom " data-full="img/cs-ac.png" data-cap="Pre-layout and post-layout AC magnitude of the common-source amplifier, 107.74 V/V before layout and 129.13 V/V after"></div><figcaption><span class="mono">Fig. 19</span> AC magnitude, pre-layout against post-layout extraction.</figcaption></figure></div>
     </div>
     <div class="block"><h3>Verification records</h3><ul class="thumbs"><li><button type="button" class="thumb" data-full="img/cs-drc.png" data-cap="DRC"><span class="thumb-img"><img src="img/cs-drc.png" width="1039" height="624" alt=""></span><span class="thumb-label mono">DRC</span></button></li><li><button type="button" class="thumb" data-full="img/cs-lvs.png" data-cap="LVS"><span class="thumb-img"><img src="img/cs-lvs.png" width="1039" height="646" alt=""></span><span class="thumb-label mono">LVS</span></button></li><li><button type="button" class="thumb" data-full="img/cs-pex.png" data-cap="PEX"><span class="thumb-img"><img src="img/cs-pex.png" width="1023" height="407" alt=""></span><span class="thumb-label mono">PEX</span></button></li></ul></div>
   </div>
@@ -396,7 +473,7 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
         <p>On NAND2, the SR latch and the D flip-flop, Calibre DRC reports 0 results, LVS returns Clean and PEX extracts every net. Each of the three was then simulated again with the extracted netlist, and the delays below compare that run with the schematic.</p>
       </div>
     </div>
-    <div class="cells"><figure class="fig cell"><div class="plate ink"><img src="img/inv-layout.png" width="210" height="554" alt="Inverter layout" class="zoom " data-full="img/inv-layout.png" data-cap="Inverter layout"></div><figcaption><span class="mono">Fig. 13</span> Inverter</figcaption></figure><figure class="fig cell"><div class="plate ink"><img src="img/tg-layout.png" width="330" height="558" alt="Transmission gate layout" class="zoom " data-full="img/tg-layout.png" data-cap="Transmission gate layout"></div><figcaption><span class="mono">Fig. 14</span> Transmission gate</figcaption></figure><figure class="fig cell"><div class="plate ink"><img src="img/nand-layout.png" width="193" height="502" alt="NAND2 layout" class="zoom " data-full="img/nand-layout.png" data-cap="NAND2 layout"></div><figcaption><span class="mono">Fig. 15</span> NAND2</figcaption></figure><figure class="fig cell"><div class="plate ink"><img src="img/sr-layout.png" width="336" height="492" alt="SR latch layout" class="zoom " data-full="img/sr-layout.png" data-cap="SR latch layout"></div><figcaption><span class="mono">Fig. 16</span> SR latch</figcaption></figure><figure class="fig cell"><div class="plate ink"><img src="img/dff-layout.png" width="426" height="550" alt="D flip-flop layout" class="zoom " data-full="img/dff-layout.png" data-cap="D flip-flop layout"></div><figcaption><span class="mono">Fig. 17</span> D flip-flop</figcaption></figure></div>
+    <div class="cells"><figure class="fig cell"><div class="plate ink"><img src="img/inv-layout.png" width="210" height="554" alt="Inverter layout" class="zoom " data-full="img/inv-layout.png" data-cap="Inverter layout"></div><figcaption><span class="mono">Fig. 20</span> Inverter</figcaption></figure><figure class="fig cell"><div class="plate ink"><img src="img/tg-layout.png" width="330" height="558" alt="Transmission gate layout" class="zoom " data-full="img/tg-layout.png" data-cap="Transmission gate layout"></div><figcaption><span class="mono">Fig. 21</span> Transmission gate</figcaption></figure><figure class="fig cell"><div class="plate ink"><img src="img/nand-layout.png" width="193" height="502" alt="NAND2 layout" class="zoom " data-full="img/nand-layout.png" data-cap="NAND2 layout"></div><figcaption><span class="mono">Fig. 22</span> NAND2</figcaption></figure><figure class="fig cell"><div class="plate ink"><img src="img/sr-layout.png" width="336" height="492" alt="SR latch layout" class="zoom " data-full="img/sr-layout.png" data-cap="SR latch layout"></div><figcaption><span class="mono">Fig. 23</span> SR latch</figcaption></figure><figure class="fig cell"><div class="plate ink"><img src="img/dff-layout.png" width="426" height="550" alt="D flip-flop layout" class="zoom " data-full="img/dff-layout.png" data-cap="D flip-flop layout"></div><figcaption><span class="mono">Fig. 24</span> D flip-flop</figcaption></figure></div>
 
     <div class="block tablewrap">
       <table>
@@ -549,4 +626,5 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
 })();
 </script>
 
-</body></html>
+</body>
+</html>
