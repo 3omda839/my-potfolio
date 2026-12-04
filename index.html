@@ -216,7 +216,6 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
   <dl class="titleblock">
     <div><dt>Name</dt><dd>Mohamed Emad Helmy Abdul Latif</dd></div>
     <div><dt>Location</dt><dd>Cairo, Egypt</dd></div>
-    <div><dt>Now</dt><dd>Trainee, National Telecommunication Institute (NTI), since Oct 2026</dd></div>
     <div><dt>Degree</dt><dd>B.Sc. Electronics and Communication Engineering, Zagazig University, 2024</dd></div>
     <div><dt>Tools</dt><dd>Cadence Virtuoso, Siemens Calibre</dd></div>
     <div><dt>PDKs</dt><dd>TSMC 180, 65, 55, 40 nm; UMC 65 nm</dd></div>
@@ -232,11 +231,11 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
       <table class="index">
         <thead><tr><th>Block</th><th>Context</th><th>Process</th><th>Verification</th><th>Post-layout result</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a href="#bgr">Sub-1 V bandgap reference (BGR)</a></th><td>PMU Lab 1, NTI</td><td>65 nm CMOS, 1.2 V</td><td>DRC 0, LVS clean, PEX</td><td>VREF 793 to 827 mV over 15 corners, PSRR above 28 dB</td></tr>
+          <tr><th scope="row"><a href="#bgr">Sub-1 V bandgap reference (BGR)</a></th><td>Analog IC layout project</td><td>65 nm CMOS, 1.2 V</td><td>DRC 0, LVS clean, PEX</td><td>VREF 793 to 827 mV over 15 corners, PSRR above 28 dB</td></tr>
           <tr><th scope="row"><a href="#vga">Three-stage current-steering VGA</a></th><td>Graduation project, Zagazig University</td><td>65 nm CMOS</td><td>DRC 0, LVS clean, PEX</td><td>12.72 dB gain, 10.5 GHz bandwidth (spec 12 dB, 8 GHz)</td></tr>
           <tr><th scope="row"><a href="#ota">Folded-cascode OTA with CMFB</a></th><td>Analog IC layout final project, AUC / CND</td><td>UMC PDK</td><td>DRC 1 density flag, LVS clean, PEX</td><td>57.53 dB open-loop gain (57.22 dB pre-layout)</td></tr>
-          <tr><th scope="row"><a href="#cs">Active-load common-source amplifier</a></th><td>Lab 03, NTI</td><td>TSMC 65 nm, 2.5 V devices</td><td>DRC 0, LVS clean, PEX</td><td>129.13 V/V gain (spec 100 V/V)</td></tr>
-          <tr><th scope="row"><a href="#std">NAND2, SR latch, D flip-flop</a></th><td>Layout labs, NTI</td><td>65 nm CMOS, 1.2 V</td><td>DRC 0, LVS clean, PEX</td><td>Delays 26 to 118% above pre-layout</td></tr>
+          <tr><th scope="row"><a href="#cs">Active-load common-source amplifier</a></th><td>Analog IC layout project</td><td>TSMC 65 nm, 2.5 V devices</td><td>DRC 0, LVS clean, PEX</td><td>129.13 V/V gain (spec 100 V/V)</td></tr>
+          <tr><th scope="row"><a href="#std">NAND2, SR latch, D flip-flop</a></th><td>Standard-cell layout practice</td><td>65 nm CMOS, 1.2 V</td><td>DRC 0, LVS clean, PEX</td><td>Delays 26 to 118% above pre-layout</td></tr>
         </tbody>
       </table>
     </div>
@@ -246,7 +245,7 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
 <!-- BGR -->
 <section class="sheet" id="bgr">
   <div class="wrap">
-    <div class="sheet-head"><h2>Sub-1 V bandgap reference</h2><span class="meta mono">PMU Lab 1 · National Telecommunication Institute · 65 nm CMOS, 1.2 V supply</span></div>
+    <div class="sheet-head"><h2>Sub-1 V bandgap reference</h2><span class="meta mono">Analog IC layout project · 65 nm CMOS, 1.2 V supply</span></div>
     <div class="cols">
       <div>
         <p>A Banba current-mode bandgap reference that produces 0.8 V from a 1.2 V supply. The core uses a vertical PNP pair with an 8:1 emitter ratio, poly resistors, a 5T OTA as the amplifier, and an inverter-based start-up circuit. A 10 &times; 10 &micro;m MIM capacitor unit, 70 in parallel, is added at the amplifier output.</p>
@@ -421,11 +420,11 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
 <!-- CS -->
 <section class="sheet" id="cs">
   <div class="wrap">
-    <div class="sheet-head"><h2>Active-load common-source amplifier</h2><span class="meta mono">Lab 03 · National Telecommunication Institute · TSMC 65 nm, 2.5 V devices</span></div>
+    <div class="sheet-head"><h2>Active-load common-source amplifier</h2><span class="meta mono">Analog IC layout project · TSMC 65 nm, 2.5 V devices</span></div>
     <div class="cols">
       <div>
-        <p>A common-source stage with a PMOS current-mirror load and a replica bias branch, sized with the gm/ID method for a gain of at least 100 V/V on a 10 &micro;A budget. The lab report covers hand analysis, corners and linearity; this sheet covers the layout.</p>
-        <p>The layout was made on an alternative TSMC 65 nm model setup, because the lab's PDK cell mapping would not generate layout. I re-sized the devices from gm/ID characterisation so the bias currents and gain target stayed the same.</p>
+        <p>A common-source stage with a PMOS current-mirror load and a replica bias branch, sized with the gm/ID method for a gain of at least 100 V/V on a 10 &micro;A budget. The design report covers hand analysis, corners and linearity; this sheet covers the layout.</p>
+        <p>The layout was made on an alternative TSMC 65 nm model setup, because the provided PDK cell mapping would not generate layout. I re-sized the devices from gm/ID characterisation so the bias currents and gain target stayed the same.</p>
         <h3>Layout approach</h3>
         <ul class="plain">
           <li>PMOS mirror M1, M2, M3 cross-coupled in two rows of eight columns, so linear gradients cancel in both X and Y. Four dummy columns at the outer edges take STI stress and poly-etch loading.</li>
@@ -462,7 +461,7 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
 <!-- STD -->
 <section class="sheet" id="std">
   <div class="wrap">
-    <div class="sheet-head"><h2>Standard cells</h2><span class="meta mono">Layout labs · National Telecommunication Institute · 65 nm CMOS, 1.2 V</span></div>
+    <div class="sheet-head"><h2>Standard cells</h2><span class="meta mono">Standard-cell layout · 65 nm CMOS, 1.2 V</span></div>
     <div class="cols">
       <div>
         <p>Five cells. The SR latch is two cross-coupled NAND2 gates. The D flip-flop is a master-slave pair built from four transmission gates and four inverters, so the inverter and transmission gate are shown next to it.</p>
@@ -495,7 +494,6 @@ dialog button { font: inherit; font-size: 0.85rem; background: transparent; colo
         <div class="when">Oct 2026 – present</div>
         <div>
           <h3 class="job">Analog and Mixed-Signal IC Design &amp; Career Development Trainee</h3>
-          <p class="org">National Telecommunication Institute (NTI)</p>
           <ul>
             <li>Full-custom layout workflows: floorplanning, routing, DRC, LVS, PEX and post-layout simulation toward GDSII readiness.</li>
             <li>Design, simulation and verification of op-amps, LDO regulators, bandgap references, VCOs, PLLs and ADCs/DACs.</li>
